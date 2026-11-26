@@ -1,1 +1,0 @@
-# imagenet-resnet18-course-project
