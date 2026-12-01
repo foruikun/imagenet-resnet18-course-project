@@ -39,6 +39,7 @@ def command(experiment, action):
 def main():
     RUNS.mkdir(exist_ok=True)
     os.environ['PYTHONIOENCODING'] = 'utf-8'
+    os.environ['OPENBLAS_NUM_THREADS'] = '1'
     os.environ['PATH'] = 'C:/Program Files/Git/cmd' + os.pathsep + os.environ.get('PATH', '')
     if os.name == 'nt':
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
