@@ -4,7 +4,7 @@
 
 本项目为图像分类课程小组项目，选择 ResNet-18 作为基础模型，在 ImageNet-1K 数据集上完成基线复现、单因素改进、对照实验和消融分析。
 
-项目使用官方 PyTorch 生态中的模型实现，不加载预训练权重，由小组自行训练得到基线模型。在此基础上，每位成员负责一项改进，分析其对分类性能的影响。
+项目实际使用 Hugging Face Transformers 的 ResNet-18 实现及 `microsoft/resnet-18` 架构配置，不加载预训练权重，由小组从随机初始化开始训练得到基线模型。在此基础上，每位成员负责一项改进，分析其对分类性能的影响。
 
 项目重点是保证基线训练真实、实验对照公平、结果记录完整，以及代码和关键结果能够被他人复现。
 
@@ -47,11 +47,25 @@
 
 ## 三、数据集与评估方式
 
-本项目使用 ImageNet-1K（ILSVRC2012）图像分类数据集。
+本项目使用 ImageNet-1K（ILSVRC2012）图像分类数据集，覆盖全部 1000 个类别。
+
+当前已完成的 B0 使用固定训练子集，而非完整训练集。实际规模见 [B0 运行元数据](records/B0/metadata.json)和[有效配置](records/B0/effective_recipe.json)：
+
+| 项目 | B0 实际记录 |
+|---|---|
+| 数据目录中可用的训练图片 | 1281167 张 |
+| 实际参与训练的图片 | 100000 张，每类固定抽取 100 张 |
+| 验证图片 | 完整 50000 张，每类 50 张 |
+| 训练子集随机种子 | 31415 |
+| 模型初始化与训练随机种子 | 2026 |
+| 输入分辨率 | 224 × 224 |
+| Batch size 与训练轮数 | 64，90 轮 |
+
+训练子集在训练开始前固定，每轮只打乱顺序并进行训练增强；90 轮不会轮流更换图片以覆盖完整训练集。数据已准备完整与训练实际使用全集是两回事。E1—E4 对照应沿用同一份训练子集及完整验证集。
 
 根据实际算力和时间预算，允许使用固定训练子集进行快速迭代，并在实验记录中注明训练样本数量、类别数量及子集选择方式。所有成员使用同一份训练子集。
 
-可以统一采用较小输入分辨率降低计算成本，但各组对照实验的输入尺寸、数据预处理和评估方式必须保持一致。
+课程允许统一采用较小输入分辨率降低计算成本；当前 B0 已固定为 224 × 224，各组对照须沿用该分辨率，除本人研究的单一改动外，其他数据预处理与评估方式保持一致。
 
 最终对比统一在完整的 50000 张验证图像上评估，报告以下指标：
 
@@ -62,7 +76,11 @@
 
 ### 1. 基线复现
 
-采用官方 torchvision 的 ResNet-18 实现，不加载预训练权重，从随机初始化开始训练。
+实际调用 Transformers 的 `ResNetForImageClassification` 与 `ResNetConfig`，使用本地 `microsoft/resnet-18` 架构配置，不调用 `from_pretrained`，不加载预训练权重。torchvision 用于数据读取、图像预处理及官方数据归档解析。
+
+基线代码和命令见[训练包 README](resnet18_baseline_package/README.md)，实际结果见 [records/B0](records/B0/)。
+
+`resnet18_baseline_package/run_full_baseline.py` 中的 `full` 表示依次完成检查、短测、训练或续训、独立评估及结果归档的完整流程，不表示使用完整训练集。样本数量由训练配置决定；当前 B0 的 `train_per_class=100` 表示每类取 100 张。此脚本还会归档并提交 B0 记录，已有 B0 无需为更新说明而重跑。
 
 训练配置参考公开实现，并结合实际设备条件确定。正式实验开始前冻结统一配置，记录数据规模、输入尺寸、训练轮数、优化器、学习率、批量大小和随机种子。
 
@@ -138,7 +156,13 @@
 
 ## 八、代码来源与说明
 
-基础模型采用 torchvision 官方 ResNet-18 实现，代码来源及许可证在使用和修改时保留说明。
+模型架构及实现来源以[训练包 SOURCE.md](resnet18_baseline_package/SOURCE.md)为准。模型使用 Transformers；torchvision 提供数据处理工具。使用和修改时保留对应来源与许可证。
+
+- [用户指定的 microsoft/resnet-18 模型与架构配置](https://huggingface.co/microsoft/resnet-18)
+- [Transformers 4.46.3 ResNet 实现](https://github.com/huggingface/transformers/blob/v4.46.3/src/transformers/models/resnet/modeling_resnet.py)
+- [Transformers 许可证](resnet18_baseline_package/LICENSES/transformers_LICENSE.txt)
+
+以下 torchvision 文档用于数据处理、训练方法及结构参考，不代表 B0 实际调用其模型构造函数：
 
 - [ResNet-18 官方文档](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 - [torchvision 分类训练参考](https://github.com/pytorch/vision/tree/v0.20.1/references/classification)
