@@ -224,3 +224,28 @@ __marimo__/
 
 # Local ImageNet dataset
 /data/
+
+# Local datasets, runs, model checkpoints and credentials (including nested packages)
+data/
+datasets/
+imagenet/
+ILSVRC2012*/
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+local_settings.json
+.env.*
+!.env.example
+.netrc
+_netrc
+.git-credentials
+credentials.json
+secrets.json
+*.pem
+*.key

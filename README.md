@@ -62,7 +62,7 @@
 
 ### 1. 基线复现
 
-采用官方 torchvision 的 ResNet-18 实现，不加载预训练权重，从随机初始化开始训练。
+正式 B0 使用 Hugging Face Transformers 的 `microsoft/resnet-18` 架构，从随机初始化开始训练。实际配方与成绩见 [B0 记录](records/B0/)。
 
 训练配置参考公开实现，并结合实际设备条件确定。正式实验开始前冻结统一配置，记录数据规模、输入尺寸、训练轮数、优化器、学习率、批量大小和随机种子。
 
@@ -138,7 +138,9 @@
 
 ## 八、代码来源与说明
 
-基础模型采用 torchvision 官方 ResNet-18 实现，代码来源及许可证在使用和修改时保留说明。
+正式基线模型与预处理的来源和许可证见 [训练包 SOURCE.md](resnet18_baseline_package/SOURCE.md)。
+
+E1 颜色扰动与消融的配置、命令见 [E1 运行说明](resnet18_baseline_package/E1_颜色扰动说明.md)。
 
 - [ResNet-18 官方文档](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 - [torchvision 分类训练参考](https://github.com/pytorch/vision/tree/v0.20.1/references/classification)
