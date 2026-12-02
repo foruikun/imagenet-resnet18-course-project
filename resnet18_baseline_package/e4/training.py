@@ -100,7 +100,8 @@ def _compatible_versions(env):
 def train(data_root, recipe, out, device, *, formal=True, resume=False,
           stop_after=None, operator='未填写', make_plots=True,
           model_builder=make_model, control_validator=validate_control,
-          fingerprint=source_fingerprint, label_smoothing=0.):
+          fingerprint=source_fingerprint, label_smoothing=0.,
+          data_builder=build_data):
     out = Path(out).resolve()
     if out.exists() and any(out.iterdir()) and not resume:
         raise ValueError('输出目录已有文件；续训请选resume，新实验请换--out，程序不会覆盖原结果。')
@@ -119,7 +120,7 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.use_deterministic_algorithms(True, warn_only=True)
-    training, validation, data, selected = build_data(data_root, recipe, formal)
+    training, validation, data, selected = data_builder(data_root, recipe, formal)
     audit = decode_audit(training, validation)
     control = control_validator(recipe, data, env) if formal else {'verified': False, 'scope': 'synthetic test'}
     model = model_builder(recipe.get('dropout_p', 0.)).to(device)
@@ -138,6 +139,10 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
                 resume_events=[], control=control, modification='classifier head Dropout only')
     if 'label_smoothing' in recipe:
         meta['modification'] = 'training cross-entropy label smoothing only'
+    elif 'random_erasing' in recipe:
+        meta['modification'] = 'training torchvision RandomErasing after ToTensor and Normalize only'
+    elif 'color_jitter' in recipe:
+        meta['modification'] = 'training ColorJitter before ToTensor and Normalize only'
     if resume:
         # Pickle is required for optimizer/RNG restoration; only trust your own checkpoint.
         state = torch.load(out / 'last.pt', map_location='cpu', weights_only=False)
@@ -221,12 +226,14 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
                           checkpoint='last.pt', metadata=meta)
             write_json(out / 'result.json', result)
             with (out / 'experiment_record.csv').open('w', newline='', encoding='utf-8-sig') as f:
-                factor = 'label_smoothing' if 'label_smoothing' in recipe else 'dropout_p'
+                factor = next((key for key in ('random_erasing', 'color_jitter', 'label_smoothing', 'dropout_p')
+                               if key in recipe), 'dropout_p')
+                factor_value = json.dumps(recipe[factor], sort_keys=True) if isinstance(recipe[factor], dict) else recipe[factor]
                 fields = ['experiment_id', 'owner', 'operator', 'model', factor, 'seed', 'n_train', 'n_val', 'image_size',
                           'batch_size', 'epochs_completed', 'gpu', 'hours', 'top1', 'top5', 'commit', 'status', 'formal', 'source_sha256']
                 writer = csv.DictWriter(f, fieldnames=fields); writer.writeheader()
                 writer.writerow(dict(experiment_id=recipe['experiment_id'], owner=recipe['owner'], operator=meta['operator'],
-                                     model='HF ResNet-18 random init', **{factor: recipe[factor]}, seed=recipe['seed'], n_train=data['n_train'], n_val=data['n_val'],
+                                     model='HF ResNet-18 random init', **{factor: factor_value}, seed=recipe['seed'], n_train=data['n_train'], n_val=data['n_val'],
                                      image_size=recipe['image_size'], batch_size=recipe['batch_size'], epochs_completed=epoch+1,
                                      gpu=env['gpu']['name'] if env['gpu'] else 'CPU', hours=elapsed/3600,
                                      top1=metrics['top1'], top5=metrics['top5'], commit=meta['git']['commit'],
@@ -247,13 +254,18 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
 
 def evaluate_checkpoint(data_root, checkpoint, output, device, *, formal=True,
                         model_builder=make_model, fingerprint=source_fingerprint,
-                        allowed_experiments=('E4', 'E4_A0')):
+                        allowed_experiments=('E4', 'E4_A0'), expected_recipe=None):
     state = torch.load(checkpoint, map_location='cpu', weights_only=False)
     meta = state['metadata']
     if formal and not meta['formal']:
         raise ValueError('人工/开发测试checkpoint不能标作正式ImageNet结果。')
     if meta.get('experiment') not in allowed_experiments:
-        raise ValueError('E4入口只评估E4/E4_A0模型。B0请继续使用原run_baseline.py。')
+        raise ValueError('Checkpoint experiment is not supported by this entry point.')
+    if expected_recipe is not None:
+        if meta['recipe'] != expected_recipe:
+            raise ValueError('Checkpoint配置与当前--config不一致，请核对配置文件。')
+        if formal and state['epoch'] != expected_recipe['epochs']:
+            raise ValueError('正式评估固定使用最后一轮checkpoint。')
     if meta['source']['sha256'] != fingerprint()['sha256']:
         raise ValueError('评估代码与训练时的来源摘要不一致，请使用对应版本。')
     ds = build_validation(data_root, meta['recipe'], meta['data'], formal)
