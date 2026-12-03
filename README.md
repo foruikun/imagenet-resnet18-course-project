@@ -169,7 +169,7 @@
 
 五组实验的模型权重、运行日志、训练清单、检查结果及已有本机运行配置一并提交。B0 权重位于 `resnet18_baseline_package/runs/baseline/`，E1 至 E4 权重位于各实验目录的 `resnet18_baseline_package/runs/E1/` 至 `runs/E4/`。各组包含用于续训的 `last.pt` 和用于加载参数的 `final_model_state.pt`。ImageNet 数据、Python 虚拟环境和缓存继续由 Git 忽略规则管理。
 
-权重 SHA-256 校验信息见根目录 `MODEL_SHA256SUMS.txt`。历史实验记录保留运行当时的绝对路径，迁移后请从对应实验目录指定权重路径。已有 `local_settings.json` 记录原运行电脑的数据目录，在其他电脑运行时需要更新该路径。
+模型权重通过 Git LFS 保存。安装 Git LFS 后执行 `git lfs install`，克隆仓库并执行 `git lfs pull` 可取得完整权重。权重 SHA-256 校验信息见根目录 `MODEL_SHA256SUMS.txt`。历史实验记录保留运行当时的绝对路径，迁移后请从对应实验目录指定权重路径。已有 `local_settings.json` 记录原运行电脑的数据目录，在其他电脑运行时需要更新该路径。
 
 ## 九、代码来源与说明
 
