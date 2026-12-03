@@ -154,7 +154,22 @@
 6. 完成交叉复核、必要的消融和重复实验。
 7. 整理真实实验记录、结果分析及课程汇报材料。
 
-## 八、代码来源与说明
+## 八、本地与 GitHub 目录
+
+四组实验以普通目录统一提交至主仓库，本地与 GitHub 使用相同的相对路径。
+
+| 实验 | 目录 | 整理前的本地分支与提交 |
+|---|---|---|
+| E1 颜色扰动 | `data/experiment-worktrees/e1/` | `local/e1-run`，`074a5bfd227c411c2e24421f445169a6c8841570` |
+| E2 随机擦除 | `data/experiment-worktrees/e2/` | `local/e2-run`，`c3b90c91ffc04b64cd52142d445bb0c5c7d8493d` |
+| E3 标签平滑 | `data/experiment-worktrees/e3/` | `local/e3-run`，`6a769c329b3a092df4a181dac0918e63e3638955` |
+| E4 Dropout | `data/experiment-worktrees/e4/` | `local/e4-run`，`d873aa4ac3b55bc1b4d5e6316aff7bbe0eb13ad0` |
+
+各目录内的 `resnet18_baseline_package/` 保存代码、配置和运行说明，`records/` 保存已归档的实验结果。目录名沿用本机原名称，现由主仓库统一跟踪，原实验分支历史保留。
+
+ImageNet 数据、虚拟环境、`runs/` 下的模型权重及本机配置受 Git 忽略规则管理。模型权重位于相应实验目录的 `resnet18_baseline_package/runs/E1/` 至 `runs/E4/` 中。历史实验记录保留运行当时的绝对路径，迁移后请从对应实验目录指定权重路径。
+
+## 九、代码来源与说明
 
 模型架构及实现来源以[训练包 SOURCE.md](resnet18_baseline_package/SOURCE.md)为准。模型使用 Transformers；torchvision 提供数据处理工具。使用和修改时保留对应来源与许可证。
 

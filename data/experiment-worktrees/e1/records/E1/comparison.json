@@ -1,0 +1,58 @@
+{
+  "experiment": "E1",
+  "color_jitter": {
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "saturation": 0.2,
+    "hue": 0
+  },
+  "operator": "刘锦鹏",
+  "control": {
+    "verified": true,
+    "recipe_matched": true,
+    "selected_training_matched": true,
+    "validation_matched": true,
+    "framework_matched": true,
+    "gpu_matched": true,
+    "baseline_source": {
+      "verified": true,
+      "reference_commit": "06adfe5d7599578c2b7f94ce13ff8db13762a01d",
+      "reference_sha256": "164dab5a1a4e3760d0b9b980f60b51e1eda594ee71018e1b7c46d73b421a29a8",
+      "matching_policy": "exact bytes or CRLF-to-LF only",
+      "normalized_line_endings": [
+        "baseline/__init__.py",
+        "baseline/data.py",
+        "baseline/model.py",
+        "baseline/smoke.py",
+        "baseline/training.py",
+        "baseline/utils.py",
+        "model_config.json",
+        "requirements.txt",
+        "run_baseline.py",
+        "source_preprocessor_config.json"
+      ]
+    },
+    "baseline_record": "https://github.com/foruikun/imagenet-resnet18-course-project/blob/938536d/records/B0/result.json",
+    "baseline_top1": 43.578,
+    "baseline_top5": 68.528,
+    "modification": "training ColorJitter only",
+    "color_jitter": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "hue": 0
+    }
+  },
+  "commit": "4fdd6f26263cab3b30a24e9773fb6fb69097588f",
+  "epoch": 90,
+  "evaluated_images": 50000,
+  "top1": 44.142,
+  "top5": 69.048,
+  "baseline_top1": 43.578,
+  "baseline_top5": 68.528,
+  "delta_top1_pp": 0.564,
+  "delta_top5_pp": 0.52,
+  "selected_sha256": "61d9026ad653045228abbbf451e1bc47b5018a40404f0290005bd64914b100a1",
+  "independent_evaluation_matches": true,
+  "human_cross_review": "pending"
+}

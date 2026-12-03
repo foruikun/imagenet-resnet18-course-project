@@ -1,0 +1,2 @@
+﻿experiment_id,owner,operator,model,color_jitter,seed,n_train,n_val,image_size,batch_size,epochs_completed,gpu,hours,top1,top5,commit,status,formal,source_sha256
+E1,蔡毓林,刘锦鹏,HF ResNet-18 random init,"{""brightness"": 0.2, ""contrast"": 0.2, ""hue"": 0, ""saturation"": 0.2}",2026,100000,50000,224,64,90,NVIDIA GeForce RTX 4070 Ti,7.623384262638607,44.142,69.048,4fdd6f26263cab3b30a24e9773fb6fb69097588f,complete,True,edbb0e2b8370da643d2ca1ff3c53518a8489a29e4695f5cd0636994dc312d5c8

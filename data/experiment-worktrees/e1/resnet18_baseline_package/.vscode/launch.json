@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "ResNet18：运行菜单", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_baseline.py", "console": "integratedTerminal", "cwd": "${workspaceFolder}"},
+    {"name": "ResNet18：人工图像冒烟测试", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_baseline.py", "args": ["smoke"], "console": "integratedTerminal", "cwd": "${workspaceFolder}"},
+    {"name": "ResNet18：环境检查", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_baseline.py", "args": ["doctor"], "console": "integratedTerminal", "cwd": "${workspaceFolder}"}
+  ]
+}

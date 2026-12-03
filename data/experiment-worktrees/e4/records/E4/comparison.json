@@ -1,0 +1,38 @@
+{
+  "experiment": "E4",
+  "owner": "余墨涵",
+  "dropout_p": 0.2,
+  "baseline_top1": 43.578,
+  "baseline_top5": 68.528,
+  "experiment_top1": 44.802,
+  "experiment_top5": 69.958,
+  "delta_top1_percentage_points": 1.2239999999999966,
+  "delta_top5_percentage_points": 1.4299999999999926,
+  "baseline_hours": 5.672715999638733,
+  "experiment_hours": 7.623395400111525,
+  "baseline_seed": 2026,
+  "experiment_seed": 2026,
+  "control": {
+    "verified": true,
+    "recipe_matched": true,
+    "selected_training_matched": true,
+    "validation_matched": true,
+    "framework_matched": true,
+    "gpu_matched": true,
+    "baseline_source": {
+      "verified": true,
+      "reference_commit": "06adfe5d7599578c2b7f94ce13ff8db13762a01d",
+      "reference_sha256": "164dab5a1a4e3760d0b9b980f60b51e1eda594ee71018e1b7c46d73b421a29a8",
+      "matching_policy": "exact bytes or CRLF-to-LF only",
+      "normalized_line_endings": []
+    },
+    "baseline_record": "https://github.com/foruikun/imagenet-resnet18-course-project/blob/938536d/records/B0/result.json",
+    "baseline_top1": 43.578,
+    "baseline_top5": 68.528,
+    "modification": "Dropout after flatten, before linear; disabled during eval",
+    "dropout_p": 0.2
+  },
+  "independent_evaluation_present": true,
+  "reviewer": "待实际复核者另行填写",
+  "interpretation": "Single-seed descriptive comparison; no claim of stable improvement or causality."
+}
