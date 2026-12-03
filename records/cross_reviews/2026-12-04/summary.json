@@ -1,0 +1,58 @@
+[
+  {
+    "experiment": "E1",
+    "owner": "蔡毓林",
+    "reviewer": "范博文",
+    "top1": 44.142,
+    "top5": 69.048,
+    "original_top1": 44.142,
+    "original_top5": 69.048,
+    "top1_delta_pp": 0.0,
+    "top5_delta_pp": 0.0,
+    "val_loss_delta": -7.21435547301752e-07,
+    "elapsed_minutes": 16.59397780666671,
+    "status": "topk_metrics_reproduced"
+  },
+  {
+    "experiment": "E2",
+    "owner": "范博文",
+    "reviewer": "刘锦鹏",
+    "top1": 43.414,
+    "top5": 68.494,
+    "original_top1": 43.414,
+    "original_top5": 68.494,
+    "top1_delta_pp": 0.0,
+    "top5_delta_pp": 0.0,
+    "val_loss_delta": 9.546184540631941e-07,
+    "elapsed_minutes": 17.148941866665457,
+    "status": "topk_metrics_reproduced"
+  },
+  {
+    "experiment": "E3",
+    "owner": "刘锦鹏",
+    "reviewer": "余墨涵",
+    "top1": 43.746,
+    "top5": 68.462,
+    "original_top1": 43.746,
+    "original_top5": 68.462,
+    "top1_delta_pp": 0.0,
+    "top5_delta_pp": 0.0,
+    "val_loss_delta": 6.198883051311554e-08,
+    "elapsed_minutes": 16.24380479500008,
+    "status": "topk_metrics_reproduced"
+  },
+  {
+    "experiment": "E4",
+    "owner": "余墨涵",
+    "reviewer": "蔡毓林",
+    "top1": 44.802,
+    "top5": 69.958,
+    "original_top1": 44.802,
+    "original_top5": 69.958,
+    "top1_delta_pp": 0.0,
+    "top5_delta_pp": 0.0,
+    "val_loss_delta": 3.757476552124217e-09,
+    "elapsed_minutes": 17.11096526833329,
+    "status": "topk_metrics_reproduced"
+  }
+]

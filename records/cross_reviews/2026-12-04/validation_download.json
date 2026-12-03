@@ -1,0 +1,12 @@
+{
+  "file": "ILSVRC2012_img_val.tar",
+  "bytes": 6744924160,
+  "md5": "29b22e2961454d5413ddabcf34fc5622",
+  "sha256": "c7e06a6c0baccf06d8dbeb6577d71efff84673a5dbdd50633ab44f8ea0456ae0",
+  "images": 50000,
+  "unique_image_names": 50000,
+  "source": "https://huggingface.co/datasets/Salmonnn/ImageNet-1K-web/resolve/5182fa35bfb4274bfe3c625baf2cd717cfd9700c/ILSVRC2012_img_val.tar",
+  "official_md5_source": "https://www.image-net.org/challenges/LSVRC/2012/2012-downloads.php",
+  "scope": "Validation archive only. No training or test data downloaded. Not extracted or evaluated.",
+  "elapsed_seconds": 1039.8
+}

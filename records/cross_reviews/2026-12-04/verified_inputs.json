@@ -1,0 +1,23 @@
+[
+  {
+    "experiment": "E1",
+    "file": "E:\\datasets\\imagenet-1k-validation\\batch_review\\E1\\last.pt",
+    "bytes": 93679230,
+    "sha256": "a9840359594edf5f3d4ca70a39e31ef4cfee699f56bda70ab888227ec8594b2e",
+    "package": "E:\\datasets\\imagenet-1k-validation\\batch_review\\E1\\resnet18_baseline_package"
+  },
+  {
+    "experiment": "E2",
+    "file": "E:\\datasets\\imagenet-1k-validation\\batch_review\\E2\\last.pt",
+    "bytes": 93679422,
+    "sha256": "384acbb75856acc3f209752b9e0e854b3a882c8c0d9af61bb824d84a3059e699",
+    "package": "E:\\datasets\\imagenet-1k-validation\\batch_review\\E2\\resnet18_baseline_package"
+  },
+  {
+    "experiment": "E4",
+    "file": "E:\\datasets\\imagenet-1k-validation\\batch_review\\E4\\last.pt",
+    "bytes": 93678142,
+    "sha256": "380d136bd536a5649cbdc6973eb1425ed9238e157417e19297c56f56ac79870c",
+    "package": "E:\\datasets\\imagenet-1k-validation\\batch_review\\E4\\resnet18_baseline_package"
+  }
+]
