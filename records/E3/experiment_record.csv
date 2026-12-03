@@ -1,2 +1,0 @@
-﻿experiment_id,owner,operator,model,label_smoothing,seed,n_train,n_val,image_size,batch_size,epochs_completed,gpu,hours,top1,top5,commit,status,formal,source_sha256
-E3,刘锦鹏,刘锦鹏,HF ResNet-18 random init,0.1,2026,100000,50000,224,64,90,NVIDIA GeForce RTX 4070 Ti,5.348739880999912,43.746,68.462,aeede3386dee62fbc721a95bf1241f90c292d442,complete,True,1adaf990db75aebb6c0998f6b87cac2c31175ac4079b7da8584173c8785aee98
