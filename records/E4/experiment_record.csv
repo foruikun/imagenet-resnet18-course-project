@@ -1,2 +1,0 @@
-﻿experiment_id,owner,operator,model,dropout_p,seed,n_train,n_val,image_size,batch_size,epochs_completed,gpu,hours,top1,top5,commit,status,formal,source_sha256
-E4,余墨涵,刘锦鹏,HF ResNet-18 random init,0.2,2026,100000,50000,224,64,90,NVIDIA GeForce RTX 4070 Ti,7.623395400111525,44.802,69.958,daef61a930b00c13dcfe032155777c36c0094810,complete,True,62eb99557a5afb36e2db1f95ec8cb3c3d269a430ed4961b8dca699086d0c2df9
