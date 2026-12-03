@@ -1,0 +1,2 @@
+﻿experiment_id,owner,operator,model,random_erasing,seed,n_train,n_val,image_size,batch_size,epochs_completed,gpu,hours,top1,top5,commit,status,formal,source_sha256
+E2,范博文,刘锦鹏,HF ResNet-18 random init,"{""p"": 0.5, ""ratio"": [0.3, 3.3], ""scale"": [0.02, 0.33], ""value"": 0.0}",2026,100000,50000,224,64,90,NVIDIA GeForce RTX 4070 Ti,7.6238189562496785,43.414,68.494,667e08bcd342cb8ad3c0bd2d08c1e6297f548a14,complete,True,57f686cbe57076ab18b0e8cdc31cede17b08c10a54e3e9c15f27977383456089

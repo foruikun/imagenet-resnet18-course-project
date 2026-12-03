@@ -234,7 +234,7 @@ ILSVRC2012*/
 *.arrow
 *.tar
 *.tar.gz
-runs/
+!resnet18_baseline_package/runs/
 *.pt
 *.pth
 *.ckpt

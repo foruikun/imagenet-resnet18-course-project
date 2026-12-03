@@ -1,0 +1,43 @@
+{
+  "control": {
+    "verified": true,
+    "recipe_matched": true,
+    "selected_training_matched": true,
+    "validation_matched": true,
+    "framework_matched": true,
+    "gpu_matched": true,
+    "baseline_source": {
+      "verified": true,
+      "reference_commit": "06adfe5d7599578c2b7f94ce13ff8db13762a01d",
+      "reference_sha256": "164dab5a1a4e3760d0b9b980f60b51e1eda594ee71018e1b7c46d73b421a29a8",
+      "matching_policy": "exact bytes or CRLF-to-LF only",
+      "normalized_line_endings": []
+    },
+    "baseline_record": "https://github.com/foruikun/imagenet-resnet18-course-project/blob/938536d/records/B0/result.json",
+    "baseline_top1": 43.578,
+    "baseline_top5": 68.528,
+    "modification": "Dropout after flatten, before linear; disabled during eval",
+    "dropout_p": 0.2
+  },
+  "audit": {
+    "checked": {
+      "train": 32,
+      "val": 32
+    },
+    "full_selected_training_and_val": false
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 14 2026, 15:40:22) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "transformers": "4.46.3",
+    "cuda_build": "12.1",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "memory_gib": 11.99
+    }
+  },
+  "formal_experiment": false
+}
