@@ -1,0 +1,61 @@
+{
+  "status": "complete",
+  "scope": "full_official_validation_independent_evaluation",
+  "top1": 43.746,
+  "top5": 68.462,
+  "val_loss": 2.687951305885315,
+  "evaluated_images": 50000,
+  "elapsed_seconds": 974.6282877000049,
+  "images_per_second": 51.301609681362166,
+  "estimated_full_minutes": 16.24380479500008,
+  "checkpoint": "E:\\datasets\\imagenet-1k-validation\\e3_checkpoint\\last.pt",
+  "checkpoint_sha256": "c4f967ef8d7796440c71be9b50644e1211a8cb842a0c830bc4b2926a0b904e97",
+  "epoch": 90,
+  "training_source_sha256": "1adaf990db75aebb6c0998f6b87cac2c31175ac4079b7da8584173c8785aee98",
+  "source_verified": true,
+  "recipe": {
+    "experiment_id": "E3",
+    "owner": "刘锦鹏",
+    "seed": 2026,
+    "subset_seed": 31415,
+    "train_per_class": 100,
+    "image_size": 224,
+    "resize_size": 256,
+    "interpolation": "bicubic",
+    "batch_size": 64,
+    "workers": 2,
+    "epochs": 90,
+    "lr": 0.025,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "lr_step": 30,
+    "lr_gamma": 0.1,
+    "amp": true,
+    "log_every": 50,
+    "label_smoothing": 0.1
+  },
+  "training_git": {
+    "commit": "aeede3386dee62fbc721a95bf1241f90c292d442",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "transformers": "4.46.3",
+    "cuda_build": null,
+    "cuda_available": false,
+    "gpu": null
+  },
+  "cpu_threads": 6,
+  "validation_archive_md5": "29b22e2961454d5413ddabcf34fc5622",
+  "validation_inventory_sha256": "3fb10ef356a1b953cc361ee4aed8a2c2102b6d91ee4596be2a3e0a5d7bf7eab2",
+  "training_validation_inventory_sha256": "219cac66abe6f8ab14b102e0cdaf019dda6561e54fad87a5ed2be1f46cc062a4",
+  "exact_inventory_match": false,
+  "limitations": [
+    "CPU FP32 evaluation; training was on CUDA.",
+    "Official validation images and labels; original experiment used Parquet-derived filenames, so original path/size inventory cannot be reproduced here.",
+    "Assistant-assisted evaluation; this does not identify or sign for a human reviewer."
+  ]
+}

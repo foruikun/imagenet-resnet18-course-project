@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "formal_experiment": false,
+  "dataset": "synthetic, not ImageNet",
+  "e4_resume_weights_equal": true,
+  "e4_independent_eval_equal": true,
+  "p0_training_equals_original_b0": true,
+  "gpu_amp_tested": false
+}

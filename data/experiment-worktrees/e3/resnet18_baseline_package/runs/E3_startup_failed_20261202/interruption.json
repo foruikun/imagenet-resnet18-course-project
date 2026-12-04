@@ -1,0 +1,8 @@
+{
+  "type": "RuntimeError",
+  "message": "DataLoader worker (pid(s) 46576) exited unexpectedly",
+  "utc": "2026-12-01T16:49:14.138665+00:00",
+  "last_completed_epoch": 0,
+  "invocation_seconds": 11.840016699861735,
+  "recovery": "resume from last completed epoch; if no last.pt, choose a new output directory"
+}

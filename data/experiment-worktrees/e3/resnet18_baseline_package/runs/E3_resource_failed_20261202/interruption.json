@@ -1,0 +1,8 @@
+{
+  "type": "RuntimeError",
+  "message": "CUDA error: out of memory\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+  "utc": "2026-12-01T16:53:22.053008+00:00",
+  "last_completed_epoch": 0,
+  "invocation_seconds": 6.671724000014365,
+  "recovery": "resume from last completed epoch; if no last.pt, choose a new output directory"
+}

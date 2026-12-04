@@ -37,16 +37,23 @@ def loader(ds, recipe, shuffle=False, epoch=0):
 
 
 @torch.inference_mode()
-def evaluate_model(model, ds, recipe, device):
+def evaluate_model(model, ds, recipe, device, progress=False):
     model.eval()
     loss_sum = 0.
     a = b = total = 0
+    started = time.perf_counter()
     for x, y in loader(ds, recipe):
         x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
         logits = model(pixel_values=x).logits
         counts = topk_counts(logits, y)
         a += counts[0]; b += counts[1]; total += counts[2]
         loss_sum += nn.functional.cross_entropy(logits, y, reduction='sum').item()
+        if progress:
+            filled = int(30*total/len(ds))
+            remaining = (time.perf_counter()-started)*(len(ds)-total)/total
+            print(f'\rValidation [{"#" * filled}{"-" * (30-filled)}] {total}/{len(ds)} ({100*total/len(ds):.1f}%) ETA {remaining/60:.1f} min', end='', flush=True)
+    if progress:
+        print(flush=True)
     if not total:
         raise ValueError('验证集为空。')
     return dict(top1=100*a/total, top5=100*b/total, val_loss=loss_sum/total, evaluated_images=total)
@@ -91,7 +98,9 @@ def _compatible_versions(env):
 
 
 def train(data_root, recipe, out, device, *, formal=True, resume=False,
-          stop_after=None, operator='未填写', make_plots=True):
+          stop_after=None, operator='未填写', make_plots=True,
+          model_builder=make_model, control_validator=validate_control,
+          fingerprint=source_fingerprint, label_smoothing=0.):
     out = Path(out).resolve()
     if out.exists() and any(out.iterdir()) and not resume:
         raise ValueError('输出目录已有文件；续训请选resume，新实验请换--out，程序不会覆盖原结果。')
@@ -100,7 +109,7 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
     if stop_after is not None and stop_after < 1:
         raise ValueError('--stop-after必须为正整数，表示本次最多完成到第几轮。')
     version = git_version(required=formal)
-    sources = source_fingerprint()
+    sources = fingerprint()
     env = environment()
     if not formal and device.type == 'cpu':
         torch.set_num_threads(2)
@@ -112,13 +121,13 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
     torch.use_deterministic_algorithms(True, warn_only=True)
     training, validation, data, selected = build_data(data_root, recipe, formal)
     audit = decode_audit(training, validation)
-    control = validate_control(recipe, data, env) if formal else {'verified': False, 'scope': 'synthetic test'}
-    model = make_model(recipe['dropout_p']).to(device)
+    control = control_validator(recipe, data, env) if formal else {'verified': False, 'scope': 'synthetic test'}
+    model = model_builder(recipe.get('dropout_p', 0.)).to(device)
     optimizer = torch.optim.SGD(model.parameters(), lr=recipe['lr'], momentum=recipe['momentum'],
                                 weight_decay=recipe['weight_decay'], foreach=False)
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=recipe['lr_step'], gamma=recipe['lr_gamma'])
     scaler = torch.amp.GradScaler('cuda', enabled=(device.type == 'cuda' and recipe['amp']))
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
     start = 0; elapsed = 0.; history = []
     meta = dict(experiment=recipe['experiment_id'], model_source='https://huggingface.co/microsoft/resnet-18',
                 initialization='random; no pretrained weights', recipe=recipe, data=data,
@@ -127,6 +136,8 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
                 checkpoint_rule='last_epoch', validation_precision='float32',
                 deterministic_algorithms='warn_only', decode_audit=audit,
                 resume_events=[], control=control, modification='classifier head Dropout only')
+    if 'label_smoothing' in recipe:
+        meta['modification'] = 'training cross-entropy label smoothing only'
     if resume:
         # Pickle is required for optimizer/RNG restoration; only trust your own checkpoint.
         state = torch.load(out / 'last.pt', map_location='cpu', weights_only=False)
@@ -187,7 +198,7 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
                 a += first; b += fifth; seen += n; running_loss += loss.item()*n
                 if step == 1 or step % recipe['log_every'] == 0 or step == len(batches):
                     log(f'epoch {epoch+1}/{recipe["epochs"]} | batch {step}/{len(batches)} | loss {running_loss/seen:.4f} | lr {lr:.6g}')
-            metrics = evaluate_model(model, validation, recipe, device)
+            metrics = evaluate_model(model, validation, recipe, device, progress=True)
             scheduler.step()
             seconds = time.perf_counter() - began
             elapsed += seconds
@@ -210,11 +221,12 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
                           checkpoint='last.pt', metadata=meta)
             write_json(out / 'result.json', result)
             with (out / 'experiment_record.csv').open('w', newline='', encoding='utf-8-sig') as f:
-                fields = ['experiment_id', 'owner', 'operator', 'model', 'dropout_p', 'seed', 'n_train', 'n_val', 'image_size',
+                factor = 'label_smoothing' if 'label_smoothing' in recipe else 'dropout_p'
+                fields = ['experiment_id', 'owner', 'operator', 'model', factor, 'seed', 'n_train', 'n_val', 'image_size',
                           'batch_size', 'epochs_completed', 'gpu', 'hours', 'top1', 'top5', 'commit', 'status', 'formal', 'source_sha256']
                 writer = csv.DictWriter(f, fieldnames=fields); writer.writeheader()
                 writer.writerow(dict(experiment_id=recipe['experiment_id'], owner=recipe['owner'], operator=meta['operator'],
-                                     model='HF ResNet-18 random init + head Dropout', dropout_p=recipe['dropout_p'], seed=recipe['seed'], n_train=data['n_train'], n_val=data['n_val'],
+                                     model='HF ResNet-18 random init', **{factor: recipe[factor]}, seed=recipe['seed'], n_train=data['n_train'], n_val=data['n_val'],
                                      image_size=recipe['image_size'], batch_size=recipe['batch_size'], epochs_completed=epoch+1,
                                      gpu=env['gpu']['name'] if env['gpu'] else 'CPU', hours=elapsed/3600,
                                      top1=metrics['top1'], top5=metrics['top5'], commit=meta['git']['commit'],
@@ -233,18 +245,20 @@ def train(data_root, recipe, out, device, *, formal=True, resume=False,
         raise
 
 
-def evaluate_checkpoint(data_root, checkpoint, output, device, *, formal=True):
+def evaluate_checkpoint(data_root, checkpoint, output, device, *, formal=True,
+                        model_builder=make_model, fingerprint=source_fingerprint,
+                        allowed_experiments=('E4', 'E4_A0')):
     state = torch.load(checkpoint, map_location='cpu', weights_only=False)
     meta = state['metadata']
     if formal and not meta['formal']:
         raise ValueError('人工/开发测试checkpoint不能标作正式ImageNet结果。')
-    if meta.get('experiment') not in {'E4', 'E4_A0'}:
+    if meta.get('experiment') not in allowed_experiments:
         raise ValueError('E4入口只评估E4/E4_A0模型。B0请继续使用原run_baseline.py。')
-    if meta['source']['sha256'] != source_fingerprint()['sha256']:
+    if meta['source']['sha256'] != fingerprint()['sha256']:
         raise ValueError('评估代码与训练时的来源摘要不一致，请使用对应版本。')
     ds = build_validation(data_root, meta['recipe'], meta['data'], formal)
-    model = make_model(meta['recipe']['dropout_p']).to(device); model.load_state_dict(state['model'])
-    metrics = evaluate_model(model, ds, meta['recipe'], device)
+    model = model_builder(meta['recipe'].get('dropout_p', 0.)).to(device); model.load_state_dict(state['model'])
+    metrics = evaluate_model(model, ds, meta['recipe'], device, progress=True)
     result = dict(**metrics, formal=formal and meta['formal'], epoch=state['epoch'],
                   checkpoint=str(Path(checkpoint).resolve()), training_git=meta['git'],
                   evaluation_git=git_version(required=formal), environment=environment(),
