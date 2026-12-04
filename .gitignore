@@ -223,29 +223,13 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local ImageNet dataset
-/data/
+/data/*
+!/data/experiment-worktrees/
+/data/experiment-worktrees/*
+!/data/experiment-worktrees/e1/
+!/data/experiment-worktrees/e2/
+!/data/experiment-worktrees/e3/
+!/data/experiment-worktrees/e4/
 
-# Local datasets, runs, model checkpoints and credentials (including nested packages)
-data/
-datasets/
-imagenet/
-ILSVRC2012*/
-*.parquet
-*.arrow
-*.tar
-*.tar.gz
-runs/
-*.pt
-*.pth
-*.ckpt
-*.safetensors
-local_settings.json
-.env.*
-!.env.example
-.netrc
-_netrc
-.git-credentials
-credentials.json
-secrets.json
-*.pem
-*.key
+# Final entry outputs; original archived runs remain tracked.
+/outputs/
