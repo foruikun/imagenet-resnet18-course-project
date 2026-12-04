@@ -1,0 +1,8 @@
+{
+  "type": "RuntimeError",
+  "message": "CUDA error: CUBLAS_STATUS_NOT_SUPPORTED when calling `cublasLtMatmulAlgoGetHeuristic( ltHandle, computeDesc.descriptor(), Adesc.descriptor(), Bdesc.descriptor(), Cdesc.descriptor(), Cdesc.descriptor(), preference.descriptor(), 1, &heuristicResult, &returnedResult)`",
+  "utc": "2026-12-01T16:51:14.667652+00:00",
+  "last_completed_epoch": 0,
+  "invocation_seconds": 6.703889700118452,
+  "recovery": "resume from last completed epoch; if no last.pt, choose a new output directory"
+}

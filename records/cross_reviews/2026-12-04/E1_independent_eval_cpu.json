@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "experiment": "E1",
+  "scope": "full_official_validation_independent_evaluation",
+  "top1": 44.142,
+  "top5": 69.048,
+  "val_loss": 2.722491352729797,
+  "evaluated_images": 50000,
+  "elapsed_seconds": 995.6386684000026,
+  "images_per_second": 50.21902180672663,
+  "started_at_utc": "2026-12-03T16:26:05.030069+00:00",
+  "completed_at_utc": "2026-12-03T16:42:40.678447+00:00",
+  "checkpoint": "E:\\datasets\\imagenet-1k-validation\\batch_review\\E1\\last.pt",
+  "checkpoint_sha256": "a9840359594edf5f3d4ca70a39e31ef4cfee699f56bda70ab888227ec8594b2e",
+  "epoch": 90,
+  "training_source_sha256": "edbb0e2b8370da643d2ca1ff3c53518a8489a29e4695f5cd0636994dc312d5c8",
+  "source_verified": true,
+  "recipe": {
+    "experiment_id": "E1",
+    "owner": "蔡毓林",
+    "seed": 2026,
+    "subset_seed": 31415,
+    "train_per_class": 100,
+    "image_size": 224,
+    "resize_size": 256,
+    "interpolation": "bicubic",
+    "batch_size": 64,
+    "workers": 2,
+    "epochs": 90,
+    "lr": 0.025,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "lr_step": 30,
+    "lr_gamma": 0.1,
+    "amp": true,
+    "log_every": 50,
+    "color_jitter": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "hue": 0
+    }
+  },
+  "training_git": {
+    "commit": "4fdd6f26263cab3b30a24e9773fb6fb69097588f",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "transformers": "4.46.3",
+    "cuda_build": null,
+    "cuda_available": false,
+    "gpu": null
+  },
+  "cpu_threads": 6,
+  "original_metrics": {
+    "top1": 44.142,
+    "top5": 69.048,
+    "val_loss": 2.7224920741653444
+  },
+  "delta_vs_original": {
+    "top1": 0.0,
+    "top5": 0.0,
+    "val_loss": -7.21435547301752e-07
+  },
+  "validation_archive_md5": "29b22e2961454d5413ddabcf34fc5622",
+  "validation_inventory_sha256": "3fb10ef356a1b953cc361ee4aed8a2c2102b6d91ee4596be2a3e0a5d7bf7eab2",
+  "training_validation_inventory_sha256": "219cac66abe6f8ab14b102e0cdaf019dda6561e54fad87a5ed2be1f46cc062a4",
+  "exact_inventory_match": false,
+  "limitations": [
+    "CPU FP32 evaluation; original experiment used CUDA.",
+    "Official validation images and labels; original experiment used Parquet-derived filenames, so original path/size inventory differs.",
+    "Assistant-assisted evaluation; no human reviewer signature is implied."
+  ]
+}

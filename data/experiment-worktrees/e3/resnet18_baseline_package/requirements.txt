@@ -1,0 +1,11 @@
+# Install matching torch/torchvision CPU or CUDA wheels first; see README.
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.46.3
+huggingface-hub==0.26.2
+tokenizers==0.20.3
+safetensors==0.4.5
+numpy>=1.26,<3
+Pillow>=10,<12
+matplotlib>=3.8,<4
+scipy>=1.11,<2

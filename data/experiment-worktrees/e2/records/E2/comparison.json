@@ -1,0 +1,90 @@
+{
+  "experiment": "E2",
+  "owner": "范博文",
+  "operator": "刘锦鹏",
+  "random_erasing": {
+    "p": 0.5,
+    "scale": [
+      0.02,
+      0.33
+    ],
+    "ratio": [
+      0.3,
+      3.3
+    ],
+    "value": 0.0
+  },
+  "commit": "667e08bcd342cb8ad3c0bd2d08c1e6297f548a14",
+  "environment": {
+    "python": "3.12.14 (main, Aug 14 2026, 15:40:22) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "transformers": "4.46.3",
+    "cuda_build": "12.1",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "memory_gib": 11.99
+    }
+  },
+  "control": {
+    "verified": true,
+    "recipe_matched": true,
+    "selected_training_matched": true,
+    "validation_matched": true,
+    "framework_matched": true,
+    "gpu_matched": true,
+    "baseline_source": {
+      "verified": true,
+      "reference_commit": "06adfe5d7599578c2b7f94ce13ff8db13762a01d",
+      "reference_sha256": "164dab5a1a4e3760d0b9b980f60b51e1eda594ee71018e1b7c46d73b421a29a8",
+      "matching_policy": "exact bytes or CRLF-to-LF only",
+      "normalized_line_endings": [
+        "baseline/__init__.py",
+        "baseline/data.py",
+        "baseline/model.py",
+        "baseline/smoke.py",
+        "baseline/training.py",
+        "baseline/utils.py",
+        "model_config.json",
+        "requirements.txt",
+        "run_baseline.py",
+        "source_preprocessor_config.json"
+      ]
+    },
+    "baseline_record": "records/B0/result.json",
+    "baseline_top1": 43.578,
+    "baseline_top5": 68.528,
+    "modification": "training torchvision RandomErasing after ToTensor and Normalize only",
+    "transform_order": "RandomResizedCrop -> RandomHorizontalFlip -> ToTensor -> Normalize -> RandomErasing",
+    "fill_value_meaning": "0.0 in normalized space equals ImageNet per-channel RGB mean [0.485, 0.456, 0.406]",
+    "random_erasing": {
+      "p": 0.5,
+      "scale": [
+        0.02,
+        0.33
+      ],
+      "ratio": [
+        0.3,
+        3.3
+      ],
+      "value": 0.0
+    },
+    "zero_p_skips_transform": true
+  },
+  "epoch": 90,
+  "checkpoint_rule": "last_epoch",
+  "evaluated_images": 50000,
+  "top1": 43.414,
+  "top5": 68.494,
+  "baseline_top1": 43.578,
+  "baseline_top5": 68.528,
+  "delta_top1_pp": -0.164,
+  "delta_top5_pp": -0.034,
+  "selected_sha256": "61d9026ad653045228abbbf451e1bc47b5018a40404f0290005bd64914b100a1",
+  "validation_sha256": "219cac66abe6f8ab14b102e0cdaf019dda6561e54fad87a5ed2be1f46cc062a4",
+  "training_manifest": "E:\\Imagenet-ResNet18\\data\\experiment-worktrees\\e2\\resnet18_baseline_package\\runs\\E2\\train_manifest.json",
+  "independent_evaluation_matches": true,
+  "human_cross_review": "pending"
+}

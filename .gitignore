@@ -223,4 +223,13 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local ImageNet dataset
-/data/
+/data/*
+!/data/experiment-worktrees/
+/data/experiment-worktrees/*
+!/data/experiment-worktrees/e1/
+!/data/experiment-worktrees/e2/
+!/data/experiment-worktrees/e3/
+!/data/experiment-worktrees/e4/
+
+# Final entry outputs; original archived runs remain tracked.
+/outputs/

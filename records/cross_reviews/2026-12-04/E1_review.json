@@ -1,0 +1,61 @@
+{
+  "experiment": "E1",
+  "modification": "颜色扰动",
+  "experiment_owner": "蔡毓林",
+  "reviewer": "范博文",
+  "reviewer_assignment": "沿用项目 README 的交叉复核分工",
+  "review_date": "2026-12-04",
+  "execution_method": "本机脚本顺序执行完整验证集评估；复核人字段表示原定责任分工",
+  "status": "topk_metrics_reproduced",
+  "checks": {
+    "evaluated_all_50000": true,
+    "epoch_90": true,
+    "checkpoint_sha256_matches": true,
+    "training_source_matches": true,
+    "all_labels_match_official_devkit": true,
+    "full_progress_logged": true,
+    "stderr_empty": true,
+    "metrics_finite": true
+  },
+  "original_metrics": {
+    "top1": 44.142,
+    "top5": 69.048,
+    "val_loss": 2.7224920741653444
+  },
+  "reproduced_metrics": {
+    "top1": 44.142,
+    "top5": 69.048,
+    "val_loss": 2.722491352729797
+  },
+  "delta": {
+    "top1": 0.0,
+    "top5": 0.0,
+    "val_loss": -7.21435547301752e-07
+  },
+  "evaluated_images": 50000,
+  "elapsed_seconds": 995.6386684000026,
+  "checkpoint_sha256": "a9840359594edf5f3d4ca70a39e31ef4cfee699f56bda70ab888227ec8594b2e",
+  "training_source_sha256": "edbb0e2b8370da643d2ca1ff3c53518a8489a29e4695f5cd0636994dc312d5c8",
+  "training_git": {
+    "commit": "4fdd6f26263cab3b30a24e9773fb6fb69097588f",
+    "dirty": false
+  },
+  "weights_repository_commit": "dc33c326c0d13d2f433c9bd04a143cc88431b855",
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "transformers": "4.46.3",
+    "cuda_build": null,
+    "cuda_available": false,
+    "gpu": null
+  },
+  "cpu_threads": 6,
+  "exact_validation_inventory_match": false,
+  "notes": [
+    "本次使用官方验证集归档及 devkit 标签；原实验为 Parquet 导出文件名，路径/大小清单摘要不同。",
+    "CPU FP32 与原 CUDA 环境不同，验证损失可能存在微小浮点差异。",
+    "该记录证明模型重评估的技术结果，复核人沿用原定团队分工。"
+  ]
+}
