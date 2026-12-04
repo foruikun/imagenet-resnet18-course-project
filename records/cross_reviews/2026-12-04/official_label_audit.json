@@ -1,0 +1,7 @@
+{
+  "checked_images": 50000,
+  "classes": 1000,
+  "images_per_class": 50,
+  "all_labels_match_official_devkit": true,
+  "mismatches": []
+}

@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "data": "synthetic RGB files, NOT ImageNet",
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "transformers": "4.46.3",
+    "cuda_build": null,
+    "cuda_available": false,
+    "gpu": null
+  },
+  "random_initialization": true,
+  "train_save_evaluate": true,
+  "resume_all_model_tensors_equal": true,
+  "resume_scheduler_equal": true,
+  "independent_evaluation_matches": true,
+  "reject_synthetic_formal": true,
+  "reject_changed_recipe_resume": true,
+  "windows_workers_2": true,
+  "reject_changed_source_resume": true,
+  "reject_changed_validation": true,
+  "csv_json_curve_outputs": true,
+  "gpu_amp_tested": false,
+  "unit_tests": {
+    "count": 6,
+    "status": "passed",
+    "checks": [
+      "HF architecture and 11689512 parameters",
+      "no pretrained load",
+      "160 and 224 forward/backward",
+      "Top-k",
+      "subset and mapping",
+      "formal validation guard",
+      "recipe validation"
+    ]
+  },
+  "scope": "CPU engineering checks only; no real ImageNet or RTX4070Ti CUDA benchmark"
+}

@@ -1,0 +1,10 @@
+{
+  "model_url": "https://huggingface.co/microsoft/resnet-18",
+  "captured_utc": "2026-11-26T14:31:23.090659+00:00",
+  "files": {
+    "model_config.json": "11a01bcc873444bb433140e5f30f3687356641ed923266d738eef1c3438f6d22",
+    "source_preprocessor_config.json": "fd575b890da5a949493e1d1e7a70bfcb9e4b99fe444004d2dbfa253add254741"
+  },
+  "upstream_implementation": "transformers==4.46.3",
+  "weights_downloaded": false
+}
