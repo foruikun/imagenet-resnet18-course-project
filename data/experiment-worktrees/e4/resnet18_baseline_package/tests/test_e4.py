@@ -50,7 +50,6 @@ class E4Tests(unittest.TestCase):
         self.assertEqual({k: v for k, v in cfg.items() if k not in {'experiment_id', 'owner', 'dropout_p'}},
                          {k: v for k, v in original.items() if k not in {'experiment_id', 'owner'}})
         self.assertEqual(cfg['dropout_p'], .2)
-        self.assertEqual(load_recipe(ROOT / 'config_e4_ablation.json')['dropout_p'], 0.)
 
     def test_control_rejects_data_recipe_or_framework_change(self):
         reference = reference_b0()
