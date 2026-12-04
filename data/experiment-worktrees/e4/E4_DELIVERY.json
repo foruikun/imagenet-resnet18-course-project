@@ -25,7 +25,6 @@
     "docs/e4_plan.md",
     "E4_使用说明.md",
     "resnet18_baseline_package/config_e4.json",
-    "resnet18_baseline_package/config_e4_ablation.json",
     "resnet18_baseline_package/e4/__init__.py",
     "resnet18_baseline_package/e4/comparison.py",
     "resnet18_baseline_package/e4/control.py",
@@ -36,5 +35,7 @@
     "resnet18_baseline_package/run_e4.py",
     "resnet18_baseline_package/start_e4_windows.bat",
     "resnet18_baseline_package/tests/test_e4.py"
-  ]
+  ],
+  "final_entrypoint": "run_project.py",
+  "extra_ablation_training_completed": false
 }
