@@ -1,0 +1,2 @@
+﻿experiment_id,owner,operator,model,seed,n_train,n_val,image_size,batch_size,epochs_completed,gpu,hours,top1,top5,commit,status,formal,source_sha256
+B0,蔡毓林（基线负责人；实际执行人见 local_settings.json）,刘锦鹏,HF ResNet-18 random init,2026,100000,50000,224,64,90,NVIDIA GeForce RTX 4070 Ti,5.672715999638733,43.578,68.528,06adfe5d7599578c2b7f94ce13ff8db13762a01d,complete,True,164dab5a1a4e3760d0b9b980f60b51e1eda594ee71018e1b7c46d73b421a29a8

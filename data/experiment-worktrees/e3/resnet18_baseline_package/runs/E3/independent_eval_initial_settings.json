@@ -1,0 +1,53 @@
+{
+  "top1": 43.752,
+  "top5": 68.46,
+  "val_loss": 2.6879385999298098,
+  "evaluated_images": 50000,
+  "formal": true,
+  "epoch": 90,
+  "checkpoint": "E:\\Imagenet-ResNet18\\resnet18_baseline_package\\runs\\E3\\last.pt",
+  "training_git": {
+    "commit": "aeede3386dee62fbc721a95bf1241f90c292d442",
+    "dirty": false
+  },
+  "evaluation_git": {
+    "commit": "aeede3386dee62fbc721a95bf1241f90c292d442",
+    "dirty": false
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 14 2026, 15:40:22) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "transformers": "4.46.3",
+    "cuda_build": "12.1",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "memory_gib": 11.99
+    }
+  },
+  "data_sha256": "219cac66abe6f8ab14b102e0cdaf019dda6561e54fad87a5ed2be1f46cc062a4",
+  "checkpoint_rule": "last_epoch",
+  "recipe": {
+    "experiment_id": "E3",
+    "owner": "刘锦鹏",
+    "seed": 2026,
+    "subset_seed": 31415,
+    "train_per_class": 100,
+    "image_size": 224,
+    "resize_size": 256,
+    "interpolation": "bicubic",
+    "batch_size": 64,
+    "workers": 2,
+    "epochs": 90,
+    "lr": 0.025,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "lr_step": 30,
+    "lr_gamma": 0.1,
+    "amp": true,
+    "log_every": 50,
+    "label_smoothing": 0.1
+  }
+}

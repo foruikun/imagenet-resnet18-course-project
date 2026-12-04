@@ -1,0 +1,5 @@
+{
+  "location": "E:\\Imagenet-ResNet18\\resnet18_baseline_package\\runs\\E4\\train_manifest.json",
+  "selected_sha256": "61d9026ad653045228abbbf451e1bc47b5018a40404f0290005bd64914b100a1",
+  "definition": "relative path, class index and file size; NOT image-content checksums"
+}
