@@ -1,0 +1,67 @@
+{
+  "B0": {
+    "final_top1": 43.578,
+    "final_top5": 68.528,
+    "epoch40_top1": 43.208,
+    "epoch40_top5": 68.484,
+    "final_minus_epoch40_top1_pp": 0.37,
+    "best_logged_top1": 43.8,
+    "best_logged_epoch": 76,
+    "final_train_top1": 72.854,
+    "final_train_top5": 88.6,
+    "final_val_loss": 2.7773515140914915,
+    "reported_checkpoint_rule": "last_epoch_not_validation_best"
+  },
+  "E1": {
+    "final_top1": 44.142,
+    "final_top5": 69.048,
+    "epoch40_top1": 43.306,
+    "epoch40_top5": 68.648,
+    "final_minus_epoch40_top1_pp": 0.836,
+    "best_logged_top1": 44.252,
+    "best_logged_epoch": 87,
+    "final_train_top1": 70.566,
+    "final_train_top5": 87.451,
+    "final_val_loss": 2.7224920741653444,
+    "reported_checkpoint_rule": "last_epoch_not_validation_best"
+  },
+  "E2": {
+    "final_top1": 43.414,
+    "final_top5": 68.494,
+    "epoch40_top1": 42.588,
+    "epoch40_top5": 67.794,
+    "final_minus_epoch40_top1_pp": 0.826,
+    "best_logged_top1": 43.658,
+    "best_logged_epoch": 87,
+    "final_train_top1": 66.415,
+    "final_train_top5": 85.235,
+    "final_val_loss": 2.7440501704406737,
+    "reported_checkpoint_rule": "last_epoch_not_validation_best"
+  },
+  "E3": {
+    "final_top1": 43.746,
+    "final_top5": 68.462,
+    "epoch40_top1": 43.318,
+    "epoch40_top5": 68.398,
+    "final_minus_epoch40_top1_pp": 0.428,
+    "best_logged_top1": 44.0,
+    "best_logged_epoch": 82,
+    "final_train_top1": 72.334,
+    "final_train_top5": 88.219,
+    "final_val_loss": 2.6879512438964843,
+    "reported_checkpoint_rule": "last_epoch_not_validation_best"
+  },
+  "E4": {
+    "final_top1": 44.802,
+    "final_top5": 69.958,
+    "epoch40_top1": 43.43,
+    "epoch40_top5": 68.934,
+    "final_minus_epoch40_top1_pp": 1.372,
+    "best_logged_top1": 45.054,
+    "best_logged_epoch": 77,
+    "final_train_top1": 62.905,
+    "final_train_top5": 83.47,
+    "final_val_loss": 2.5961118609619143,
+    "reported_checkpoint_rule": "last_epoch_not_validation_best"
+  }
+}

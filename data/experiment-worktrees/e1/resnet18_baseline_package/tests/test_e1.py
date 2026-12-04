@@ -10,7 +10,7 @@ from e1.control import load_recipe, reference_b0, validate_control
 class E1Tests(unittest.TestCase):
     def test_frozen_configurations_and_b0_guard(self):
         meta = reference_b0()['metadata']
-        for suffix, saturation in (('', .2), ('_ablation', 0), ('_ablation_no_saturation', 0)):
+        for suffix, saturation in (('', .2),):
             cfg = load_recipe(ROOT / f'config_e1{suffix}.json')
             self.assertEqual(cfg['color_jitter']['saturation'], saturation)
             self.assertEqual(cfg['color_jitter']['hue'], 0)

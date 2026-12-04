@@ -31,8 +31,6 @@ class E2Tests(unittest.TestCase):
         self.assertEqual(b0['top5'], 68.528)
         expected = [
             ('config_e2.json', 'E2', 0.5),
-            ('config_e2_ablation.json', 'E2_A0', 0.0),
-            ('config_e2_ablation_p025.json', 'E2_A25', 0.25),
         ]
         for filename, exp_id, prob in expected:
             cfg = load_recipe(ROOT / filename)
@@ -132,7 +130,7 @@ class E2Tests(unittest.TestCase):
 
             small = dict(train_per_class=2, image_size=32, resize_size=40, workers=0, batch_size=2)
             cfg_e2 = dict(load_recipe(ROOT / 'config_e2.json'), **small)
-            cfg_a0 = dict(load_recipe(ROOT / 'config_e2_ablation.json'), **small)
+            cfg_a0 = dict(cfg_e2, experiment_id='E2_A0', random_erasing=dict(cfg_e2['random_erasing'], p=0.0))  # unit-only B0 equivalence check
             cfg_b0 = {k: v for k, v in cfg_a0.items() if k != 'random_erasing'}
             cfg_b0['experiment_id'] = 'B0'
 

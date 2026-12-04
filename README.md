@@ -1,188 +1,91 @@
-# 基于 ResNet-18 的 ImageNet 图像分类模型复现、改进与消融分析
+# 基于 ResNet-18 的 ImageNet 图像分类复现与单因素对照
 
-## 一、项目简介
+本仓库为图像分类课程最终提交材料。使用 Transformers 的 ResNet-18 实现，从随机初始化完成 B0，并分别比较颜色扰动、随机擦除、标签平滑及 Dropout。四项独立重评估均在完整50000张验证图片上复现原 Top-1、Top-5。
 
-本项目为图像分类课程小组项目，选择 ResNet-18 作为基础模型，在 ImageNet-1K 数据集上完成基线复现、单因素改进、对照实验和消融分析。
+## 先看这些
 
-项目实际使用 Hugging Face Transformers 的 ResNet-18 实现及 `microsoft/resnet-18` 架构配置，不加载预训练权重，由小组从随机初始化开始训练得到基线模型。在此基础上，每位成员负责一项改进，分析其对分类性能的影响。
+- [总实验表](results/README.md) · [完整 CSV](results/experiments.csv)
+- [结果分析文档与训练曲线](docs/RESULTS_ANALYSIS.md)
+- [环境、数据、训练和评估命令](docs/RUNNING.md)
+- [四项完整验证集核验记录](records/cross_reviews/2026-12-04/README.md)
+- [分支与团队协作说明](docs/BRANCHES.md)
 
-项目重点是保证基线训练真实、实验对照公平、结果记录完整，以及代码和关键结果能够被他人复现。
+## 主要结果
 
-## 二、小组成员与分工
+| 实验 | 改动 | 负责人 | 复核人 | Top-1 | Top-5 | ΔTop-1（百分点） |
+|---|---|---|---|---:|---:|---:|
+| B0 | 无额外改动 | 蔡毓林牵头 | 全组确认 | 43.578% | 68.528% | — |
+| E1 | 颜色扰动 | 蔡毓林 | 范博文 | 44.142% | 69.048% | +0.564 |
+| E2 | 随机擦除 | 范博文 | 刘锦鹏 | 43.414% | 68.494% | −0.164 |
+| E3 | 标签平滑0.1 | 刘锦鹏 | 余墨涵 | 43.746% | 68.462% | +0.168 |
+| E4 | 分类头前 Dropout 0.2 | 余墨涵 | 蔡毓林 | 44.802% | 69.958% | +1.224 |
 
-组长：蔡毓林  
-组员：范博文、刘锦鹏、余墨涵
+以上为单 seed、统一最后第90轮模型的原始训练记录。E2为负结果，E3的Top-5略低于B0；不宣称统计显著性或普遍有效。实际训练操作者、训练时间和完整提交号保留在总表中，不以负责人或复核分工替代原日志。
 
-### 1. 蔡毓林（组长）
+## 数据和受控设计
 
-负责统筹项目进度、组织模型选型、确定全组统一的训练与评估配置，牵头完成原版 ResNet-18 的基线训练。
+- 实际训练：固定100000张，1000类、每类100张；子集种子31415。数据目录虽有1,281,167张可用训练图片，但本组没有使用全部图片训练。
+- 验证：完整50000张，1000类、每类50张。
+- 共同设置：224输入、256验证缩放、bicubic、batch size 64、90轮、训练种子2026；SGD初始学习率0.025，momentum 0.9，weight decay 0.0001，每30轮学习率乘0.1；RTX 4070 Ti 12GB。
+- 每组只增加表中一个主要因素，其余训练数据、预算和评估方式保持一致。
 
-个人改进方向为**颜色扰动**，在训练预处理中加入亮度、对比度和饱和度变化，研究其对分类性能的影响，完成与基线的对照、相应消融及结果分析。
+**本项目采用单因素对照设计，复用统一基线 B0 作为各改动的去除对照，未额外重复训练等价配置，也未开展改动强度或多因素组合消融。** 未运行的消融配置已移除，最终入口仅支持五组实际实验；人工短测、单元测试和权重重评估均不计为新增正式训练实验。
 
-负责复核余墨涵的 Dropout 实验，并组织全组检查实验记录与交付材料。
+## 最终运行入口
 
-### 2. 范博文（组员）
+环境安装与数据准备详见[运行说明](docs/RUNNING.md)。在根目录执行：
 
-负责数据获取、目录整理、图像完整性检查、训练集与验证集类别映射核验，以及全组统一训练子集的生成和记录。
+```powershell
+python run_project.py list
+python run_project.py verify
+python -m unittest discover -s tests -v
+python run_project.py smoke --experiment E4
+```
 
-个人改进方向为**随机擦除**，在训练时随机遮挡部分图像区域，研究其对分类性能的影响，完成与基线的对照、相应消融及结果分析。
+评估已有权重，仅需完整验证集；官方文件名模式须在数据根目录提供已校验的官方 devkit：
 
-负责复核蔡毓林的颜色扰动实验。
+```powershell
+git lfs pull --include="data/experiment-worktrees/e4/resnet18_baseline_package/runs/E4/last.pt"
+python run_project.py evaluate --experiment E4 --data "D:/imagenet-root" --validation-layout official --device cpu --out "outputs/E4_review.json"
+```
 
-### 3. 刘锦鹏（组员）
+训练命令（复现已有设置时使用，原数据布局和环境校验要求见运行说明）：
 
-负责核查 Top-1、Top-5 指标计算，维护统一实验记录表，检查各组数据、训练配置和评估方式是否一致。
+```powershell
+python run_project.py train --experiment E4 --data "D:/imagenet-root" --operator "实际执行人" --run-dir "outputs/E4_reproduction"
+python run_project.py resume --experiment E4 --data "D:/imagenet-root" --operator "实际执行人" --run-dir "outputs/E4_reproduction"
+```
 
-个人改进方向为**标签平滑**，调整分类损失中的标签平滑系数，研究其对分类性能的影响，完成与基线的对照、相应消融及结果分析。
+将 E4 换成 B0、E1、E2、E3 可使用相应配置。默认评估整份验证集，输出保护不允许覆盖原始证据。只读汇总命令 `python run_project.py summary --figures` 可重建总表与图表。
 
-负责复核范博文的随机擦除实验。
+## 目录导航
 
-### 4. 余墨涵（组员）
+```text
+run_project.py                 最终统一入口
+configs/                       B0、E1、E2、E3、E4 五份正式配置
+submission/                    路由、溯源校验与汇总工具
+results/                       总实验表、曲线统计、三张对照图
+docs/                          运行说明、结果分析、分支说明
+records/B0/                    原始 B0 训练结果
+records/cross_reviews/          四项完整验证集核验记录
+resnet18_baseline_package/      B0 历史训练来源与运行产物
+data/experiment-worktrees/      E1–E4 历史来源、训练日志及权重
+tests/                         最终入口与结果一致性测试
+```
 
-负责检查模型保存、断点续训和独立加载评估流程，整理训练曲线及运行说明。
+`data/experiment-worktrees/` 是普通 Git 目录，名称沿用历史布局，不需要创建额外 Git worktree。保留这些路径和训练源码字节是为了 checkpoint 来源摘要和 E1/E2 的相对路径校验；它们的旧菜单不作为最终受支持入口。提交及阅读优先从本 README 和 run_project.py 开始。
 
-个人改进方向为**Dropout**，在分类头前加入 Dropout，研究其对分类性能的影响，完成与基线的对照、相应消融及结果分析。
+## 模型、来源与权重
 
-负责复核刘锦鹏的标签平滑实验。
+实际调用 Transformers 4.46.3 的 `ResNetForImageClassification` 与 `ResNetConfig`，配置来自 [microsoft/resnet-18](https://huggingface.co/microsoft/resnet-18)；不加载预训练权重。torchvision 提供数据工具，不是本组实际模型构造器。
 
-## 三、数据集与评估方式
-
-本项目使用 ImageNet-1K（ILSVRC2012）图像分类数据集，覆盖全部 1000 个类别。
-
-当前已完成的 B0 使用固定训练子集，而非完整训练集。实际规模见 [B0 运行元数据](records/B0/metadata.json)和[有效配置](records/B0/effective_recipe.json)：
-
-| 项目 | B0 实际记录 |
-|---|---|
-| 数据目录中可用的训练图片 | 1281167 张 |
-| 实际参与训练的图片 | 100000 张，每类固定抽取 100 张 |
-| 验证图片 | 完整 50000 张，每类 50 张 |
-| 训练子集随机种子 | 31415 |
-| 模型初始化与训练随机种子 | 2026 |
-| 输入分辨率 | 224 × 224 |
-| Batch size 与训练轮数 | 64，90 轮 |
-
-训练子集在训练开始前固定，每轮只打乱顺序并进行训练增强；90 轮不会轮流更换图片以覆盖完整训练集。数据已准备完整与训练实际使用全集是两回事。E1—E4 对照应沿用同一份训练子集及完整验证集。
-
-根据实际算力和时间预算，允许使用固定训练子集进行快速迭代，并在实验记录中注明训练样本数量、类别数量及子集选择方式。所有成员使用同一份训练子集。
-
-课程允许统一采用较小输入分辨率降低计算成本；当前 B0 已固定为 224 × 224，各组对照须沿用该分辨率，除本人研究的单一改动外，其他数据预处理与评估方式保持一致。
-
-最终对比统一在完整的 50000 张验证图像上评估，报告以下指标：
-
-- **Top-1 Accuracy**：预测排名第一的类别正确的样本比例。
-- **Top-5 Accuracy**：真实类别出现在预测前五名中的样本比例。
-
-## 四、实验设计
-
-### 1. 基线复现
-
-实际调用 Transformers 的 `ResNetForImageClassification` 与 `ResNetConfig`，使用本地 `microsoft/resnet-18` 架构配置，不调用 `from_pretrained`，不加载预训练权重。torchvision 用于数据读取、图像预处理及官方数据归档解析。
-
-基线代码和命令见[训练包 README](resnet18_baseline_package/README.md)，实际结果见 [records/B0](records/B0/)。
-
-`resnet18_baseline_package/run_full_baseline.py` 中的 `full` 表示依次完成检查、短测、训练或续训、独立评估及结果归档的完整流程，不表示使用完整训练集。样本数量由训练配置决定；当前 B0 的 `train_per_class=100` 表示每类取 100 张。此脚本还会归档并提交 B0 记录，已有 B0 无需为更新说明而重跑。
-
-训练配置参考公开实现，并结合实际设备条件确定。正式实验开始前冻结统一配置，记录数据规模、输入尺寸、训练轮数、优化器、学习率、批量大小和随机种子。
-
-官方参考成绩仅用于说明复现差距，不替代本组自行训练得到的基线成绩。
-
-### 2. 单因素对照实验
-
-| 实验编号 | 实验内容 | 责任人 | 对照组 |
-|---|---|---|---|
-| B0 | 原版 ResNet-18 基线 | 蔡毓林牵头，全组确认 | — |
-| E1 | 基线配方加入颜色扰动 | 蔡毓林 | B0 |
-| E2 | 基线配方加入随机擦除 | 范博文 | B0 |
-| E3 | 基线配方加入标签平滑 | 刘锦鹏 | B0 |
-| E4 | 基线配方加入 Dropout | 余墨涵 | B0 |
-
-全组共享同一基线。四项改进分别从随机初始化开始训练，使用相同的初始化规则、随机种子和训练预算。
-
-每次只改变一个主要因素，其他主要条件保持一致，不在已训练的基线权重上额外续训作为单因素对照。
-
-### 3. 消融与结果分析
-
-通过比较基线、加入改动和去除改动后的表现，分析相应因素的贡献。后续根据训练预算，共同完成必要的联合及逐项去除消融实验。
-
-分析内容包括分类指标变化、训练曲线、训练时长、收敛情况及结果波动。改进未提升时如实报告，并结合证据讨论可能原因，不预先承诺性能提升。
-
-## 五、协作与交叉复核
-
-每名成员均参与本人方向的设计、实现、运行和分析，并根据仓库说明独立复核另一名成员的评估结果。
-
-| 复核人 | 复核对象 |
-|---|---|
-| 范博文 | 蔡毓林的颜色扰动实验 |
-| 刘锦鹏 | 范博文的随机擦除实验 |
-| 余墨涵 | 刘锦鹏的标签平滑实验 |
-| 蔡毓林 | 余墨涵的 Dropout 实验 |
-
-交叉复核记录包含复核人、日期、代码版本、运行命令、结果位置和指标核对情况。发现的问题在仓库中记录，修正后重新核验。
-
-## 六、Git 过程管理
-
-各成员使用自己的 Git 身份提交实际完成的代码、配置和分析材料，提交说明写清修改内容及目的。
-
-数据处理、基线训练、各项改进和问题修复分别记录，组内复核后合并。使用分支进行开发，通过提交记录及合并讨论保留协作过程。
-
-每次正式实验至少记录以下信息：
-
-| 字段 | 内容 |
-|---|---|
-| 实验编号 | 对应基线、改进或消融实验 |
-| 责任人 | 实际执行成员 |
-| 代码版本 | 实际运行代码的 commit hash |
-| 模型配置 | 模型及主要训练参数 |
-| 改动说明 | 相对参照组改变的因素 |
-| 数据规模 | 训练样本数、子集选择方式 |
-| 输入分辨率 | 训练和评估的图像尺寸 |
-| 随机种子 | 初始化及数据抽样使用的种子 |
-| 运行环境 | GPU、框架及相关版本 |
-| 训练时长 | 实际运行时间 |
-| 分类指标 | Top-1、Top-5 |
-| 文件位置 | 配置、日志及模型权重的存储位置 |
-
-改进未提升、训练中断或实现错误均如实记录。大型数据集、虚拟环境和模型权重另行存储，在仓库中注明必要的获取方式、位置及校验信息。
-
-## 七、实施顺序
-
-1. 确认数据获取渠道与存储位置，完成数据整理和检查。
-2. 使用真实图片完成冒烟测试，确认环境与数据管线正常。
-3. 根据设备条件统一确定训练规模、输入尺寸和训练预算。
-4. 完成基线训练，保存配置、日志和评估结果。
-5. 分别开展四项单因素改进实验。
-6. 完成交叉复核、必要的消融和重复实验。
-7. 整理真实实验记录、结果分析及课程汇报材料。
-
-## 八、本地与 GitHub 目录
-
-四组实验以普通目录统一提交至主仓库，本地与 GitHub 使用相同的相对路径。
-
-| 实验 | 目录 | 整理前的本地分支与提交 |
-|---|---|---|
-| E1 颜色扰动 | `data/experiment-worktrees/e1/` | `local/e1-run`，`074a5bfd227c411c2e24421f445169a6c8841570` |
-| E2 随机擦除 | `data/experiment-worktrees/e2/` | `local/e2-run`，`c3b90c91ffc04b64cd52142d445bb0c5c7d8493d` |
-| E3 标签平滑 | `data/experiment-worktrees/e3/` | `local/e3-run`，`6a769c329b3a092df4a181dac0918e63e3638955` |
-| E4 Dropout | `data/experiment-worktrees/e4/` | `local/e4-run`，`d873aa4ac3b55bc1b4d5e6316aff7bbe0eb13ad0` |
-
-各目录内的 `resnet18_baseline_package/` 保存代码、配置和运行说明，`records/` 保存已归档的实验结果。目录名沿用本机原名称，现由主仓库统一跟踪，原实验分支历史保留。
-
-五组实验的模型权重、运行日志、训练清单、检查结果及已有本机运行配置一并提交。B0 权重位于 `resnet18_baseline_package/runs/baseline/`，E1 至 E4 权重位于各实验目录的 `resnet18_baseline_package/runs/E1/` 至 `runs/E4/`。各组包含用于续训的 `last.pt` 和用于加载参数的 `final_model_state.pt`。ImageNet 数据、Python 虚拟环境和缓存继续由 Git 忽略规则管理。
-
-模型权重通过 Git LFS 保存。安装 Git LFS 后执行 `git lfs install`，克隆仓库并执行 `git lfs pull` 可取得完整权重。权重 SHA-256 校验信息见根目录 `MODEL_SHA256SUMS.txt`。历史实验记录保留运行当时的绝对路径，迁移后请从对应实验目录指定权重路径。已有 `local_settings.json` 记录原运行电脑的数据目录，在其他电脑运行时需要更新该路径。
-
-## 九、代码来源与说明
-
-模型架构及实现来源以[训练包 SOURCE.md](resnet18_baseline_package/SOURCE.md)为准。模型使用 Transformers；torchvision 提供数据处理工具。使用和修改时保留对应来源与许可证。
-
-- [用户指定的 microsoft/resnet-18 模型与架构配置](https://huggingface.co/microsoft/resnet-18)
-- [Transformers 4.46.3 ResNet 实现](https://github.com/huggingface/transformers/blob/v4.46.3/src/transformers/models/resnet/modeling_resnet.py)
+- [固定版本模型实现](https://github.com/huggingface/transformers/blob/v4.46.3/src/transformers/models/resnet/modeling_resnet.py)
+- [代码来源说明](resnet18_baseline_package/SOURCE.md)
 - [Transformers 许可证](resnet18_baseline_package/LICENSES/transformers_LICENSE.txt)
+- [torchvision 许可证](resnet18_baseline_package/LICENSES/torchvision_LICENSE.txt)
 
-以下 torchvision 文档用于数据处理、训练方法及结构参考，不代表 B0 实际调用其模型构造函数：
+权重由 Git LFS 管理，SHA-256 见 [MODEL_SHA256SUMS.txt](MODEL_SHA256SUMS.txt)。ImageNet 数据、Python 环境和新运行输出不提交。原始训练记录与核验日志保留各自运行时的环境和绝对路径。
 
-- [ResNet-18 官方文档](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
-- [torchvision 分类训练参考](https://github.com/pytorch/vision/tree/v0.20.1/references/classification)
-- [torchvision 许可证](https://github.com/pytorch/vision/blob/v0.20.1/LICENSE)
+## 提交范围
 
-本 README 中的成员职责和实验安排为计划内容，实际贡献与完成情况以代码提交、实验记录和交叉复核记录为准。
+课程提交推荐 main 分支的仓库链接；四个方向分支保留贡献历史，角色见分支说明。代码、运行说明、总实验表、结果分析和已有核验记录均在仓库内。10分钟课堂讲解与排练由小组按实际课程安排完成，仓库不将尚未进行的现场汇报记作已完成。
